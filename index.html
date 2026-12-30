@@ -1,104 +1,601 @@
-<!DOCTYPEhtml lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exclusive Selection by Gabi</title>
-    <style>
-        :root {
-            --bg-color: #F8F5F0;
-            --text-color: #3A2E2B;
-            --accent-color: #C5A059;
-            --card-bg: #FFFFFF;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: Helvetica, sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusive Selection — By Gabi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F3E5D0;
+      --bg-sand: #E8D2B5;
+      --bg-paper: #FBF4E9;
+      --choco: #4A2E19;
+      --choco-dark: #361F0E;
+      --wine: #6B2323;
+      --gold: #D4A359;
+      --gold-light: #E8C587;
+      --text-main: #2E1D12;
+      --text-muted: #5C4433;
+      --white: #FFFFFF;
+      --shadow: 0 4px 12px rgba(74, 46, 25, 0.14);
+    }
 
-            text-align: center;
-            padding: 40px 20px;
-        }
-        h1 {
-            
-            font-size: 1.8rem;
-            color: #4A3B36;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            color: var(--accent-color);
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-        .card-container {
-            width: 90%;
-            max-width: 400px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-        }
-        .card {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-        .card h2 {
-            margin-top: 0;
-            color: #3A2E2B;
-        }
-        .coupon-box {
-            background-color: #F4ECE1;
-            border: 1px dashed var(--accent-color);
-            padding: 10px;
-            margin: 15px 0;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #4A3B36;
-            border-radius: 6px;
-        }
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: #FFF;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-        }
-        .btn:hover {
-            opacity: 0.9;
-        }
-    </style>
-</head><body>
-    <header class="header">
-        <h1>EXCLUSIVE SELECTION</h1>
-        <div class="subtitle">BY GABI</div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #E7D5BC;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 248, 236, 0.85), transparent 55%),
+        radial-gradient(circle at 90% 25%, rgba(206, 174, 132, 0.55), transparent 50%),
+        linear-gradient(160deg, #EFE0C9 0%, #E5CEAD 50%, #EFE2CE 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 10px 32px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, #F6E9D7 0%, #F2E2CC 45%, #EFE0CB 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(54, 31, 14, 0.22);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    /* TOPO / HEADER */
+    .hero {
+      text-align: center;
+      padding: 20px 16px 18px;
+      background:
+        linear-gradient(180deg, rgba(247, 232, 210, 0.96) 0%, rgba(241, 218, 187, 0.92) 60%, rgba(235, 206, 169, 0.95) 100%);
+      border-bottom: 1px solid rgba(74, 46, 25, 0.12);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      color: #2A190F;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .hero-by {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      color: #4A2E19;
+      text-align: right;
+      padding-right: 12px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2E1D12;
+      margin-bottom: 6px;
+    }
+
+    .hero-brands-main {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #1F120A;
+      margin-bottom: 6px;
+    }
+
+    .hero-brands-sub {
+      font-size: 0.72rem;
+      color: #3D2719;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .hero-sale {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--wine);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-sale span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      color: #2E1D12;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    .coupon-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 251, 245, 0.88);
+      border: 1.5px dashed var(--choco);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #3A2212;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .coupon-banner:hover {
+      background: #FFF;
+      transform: translateY(-1px);
+    }
+
+    .copy-pill {
+      font-size: 0.65rem;
+      background: var(--choco);
+      color: #FFF;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* DESTAQUE CAIXA DE PRESENTE (CSS) */
+    .hero-box-card {
+      margin: 14px auto 0;
+      background: linear-gradient(135deg, #FBF2E1 0%, #EAD3AE 55%, #DFC092 100%);
+      border-radius: 12px;
+      padding: 18px 16px;
+      border: 1px solid rgba(74, 46, 25, 0.22);
+      box-shadow: var(--shadow);
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: var(--choco-dark);
+    }
+
+    .hero-box-inner {
+      background: #FFF8EC;
+      border: 1px solid rgba(197, 160, 89, 0.6);
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      transform: rotate(-2deg);
+      box-shadow: 0 3px 10px rgba(74, 46, 25, 0.12);
+    }
+
+    .hero-box-inner strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-box-inner span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cta-strip {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2A190F;
+      padding: 12px 12px 8px;
+    }
+
+    /* GRADE DE PARCEIROS */
+    .content {
+      padding: 0 12px 18px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .partner-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .partner-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFDF9;
+      border: 1px solid rgba(74, 46, 25, 0.16);
+      border-radius: 8px;
+      padding: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .partner-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(74, 46, 25, 0.2);
+    }
+
+    .partner-card.tall {
+      flex-direction: column;
+      text-align: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 12px 10px;
+    }
+
+    .partner-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .badge-wine { background: #5A1E24; color: #FBEBD5; }
+    .badge-toy { background: #E9F3FA; color: #1F5C87; border: 1px solid #C6DFEF; }
+    .badge-reserva { background: #F5ECE0; color: #1F120A; border: 1px solid #D9C3A8; font-size: 1.25rem; }
+    .badge-zz { background: linear-gradient(135deg, #D5B084, #A6794B); color: #FFF; width: 52px; height: 52px; font-size: 1rem; }
+    .badge-on { background: #1B1B1B; color: #FFF; width: 56px; height: 42px; font-size: 1rem; letter-spacing: 0.05em; }
+
+    .partner-info {
+      text-align: left;
+      line-height: 1.22;
+    }
+
+    .partner-card.tall .partner-info {
+      text-align: center;
+    }
+
+    .partner-info h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1F120A;
+    }
+
+    .partner-info p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mini-coupon {
+      display: inline-block;
+      margin-top: 5px;
+      background: #F4E6D2;
+      border: 1px dashed var(--choco);
+      color: var(--choco);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* RADAR SECTION */
+    .radar-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.48rem;
+      text-align: center;
+      color: #2A190F;
+      margin: 14px 0 12px;
+      font-weight: 600;
+    }
+
+    .tags-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      background: linear-gradient(180deg, #E7BC78 0%, #CFA054 100%);
+      color: #2A190F;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 5px rgba(74, 46, 25, 0.15);
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid rgba(74, 46, 25, 0.18);
+      border-radius: 999px;
+      padding: 11px 10px;
+      text-decoration: none;
+      color: #24160D;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .store-btn:hover {
+      background: #FFF9EF;
+      transform: translateY(-1px);
+    }
+
+    .store-btn.disabled {
+      opacity: 0.78;
+      cursor: default;
+      font-size: 0.84rem;
+    }
+
+    .whatsapp-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(180deg, #5C3A1F 0%, #442812 100%);
+      color: #FFF7EC;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(54, 31, 14, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #3B2516;
+      margin-bottom: 14px;
+    }
+
+    /* RODAPÉ */
+    .footer {
+      background: #EFE4D2;
+      border-top: 1px solid rgba(74, 46, 25, 0.15);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .insta-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #24160D;
+      font-size: 0.72rem;
+    }
+
+    .insta-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+      color: #24160D;
+    }
+
+    .insta-box strong {
+      font-size: 0.74rem;
+      text-decoration: underline;
+    }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #24160D;
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .qr-box img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      border: 1px solid rgba(74, 46, 25, 0.25);
+      background: #FFF;
+      padding: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--choco-dark);
+      color: #FFF7EC;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- CABEÇALHO -->
+    <header class="hero">
+      <div class="hero-title">EXCLUSIVE SELECTION</div>
+      <div class="hero-by">By Gabi</div>
+      <div class="hero-tagline">Cupons, descontos e ofertas de grandes marcas</div>
+      <div class="hero-brands-main">Schutz, Arezzo &amp; Anacapri</div>
+      <div class="hero-brands-sub">
+        Alexandre Birman · Vans · Vicenza · Brizza<br />
+        Hering Kids · Hering Sports · Hering Intimates
+      </div>
+      <div class="hero-sale">
+        SALE + 15% <span>em compras a partir de R$ 200,00</span>
+      </div>
+      <button type="button" class="coupon-banner" onclick="copiarCupom('ZZCUPOM43281')">
+        CUPOM ZZCUPOM43281
+        <span class="copy-pill">COPIAR</span>
+      </button>
+
+      <a class="hero-box-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer">
+        <div class="hero-box-inner">
+          <strong>RADAR</strong>
+          <span>de Cupons e Descontos</span>
+        </div>
+      </a>
     </header>
 
-    <div class="card-container">
-        <!-- ZZ Mall Card -->
-        <div class="card">
-            <h2>ZZ Mall</h2>
-            <p>Cupom de desconto exclusivo</p>
-            <div class="coupon-box">ZZCUPOM43281</div>
-            <a href="https://www.zzmall.com.br" class="btn" target="_blank">Acessar ZZ Mall</a>
+    <div class="cta-strip">Clique na imagem e garanta seu desconto na ZZ Mall.</div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="content">
+      <section class="partners-grid">
+        <!-- Coluna Esquerda -->
+        <div class="partner-col">
+          <a class="partner-card" href="https://www.wine.com.br/?utm_campaign=RADARDEDESCOBERTAS&amp;utm_medium=influencer&amp;utm_source=flipnet" target="_blank" rel="noopener noreferrer">
+            <div class="partner-badge badge-wine">Wine</div>
+            <div class="partner-info">
+              <h3>Wine</h3>
+              <p>Ofertas de vinhos</p>
+            </div>
+          </a>
+
+          <div class="partner-card" style="flex-direction: column; align-items: stretch; gap: 6px;">
+            <a href="https://www.toymania.com.br/?utm_souce=flipnet&amp;parceiro=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
+              <div class="partner-badge badge-toy">Toy</div>
+              <div class="partner-info">
+                <h3>Toymania</h3>
+                <p>Brinquedos infantis</p>
+              </div>
+            </a>
+            <button type="button" class="mini-coupon" onclick="copiarCupom('FLP-RADARDEDESCOBERTAS')">
+              Cupom: FLP-RADARDEDESCOBERTAS
+            </button>
+          </div>
+
+          <a class="partner-card" href="https://tidd.ly/4AL8uPZ" target="_blank" rel="noopener noreferrer">
+            <div class="partner-badge badge-reserva">R</div>
+            <div class="partner-info">
+              <h3>Reserva</h3>
+              <p>Moda masculina</p>
+            </div>
+          </a>
         </div>
 
-        <!-- Reserva Card -->
-        <div class="card">
-            <h2>Reserva</h2>
-            <p>Seleção especial</p>
-            <a href="https://www.usereserva.com.br" class="btn" target="_blank">Conferir Reserva</a>
-        </div>
-    </div>
+        <!-- Coluna Direita -->
+        <div class="partner-col">
+          <a class="partner-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer">
+            <div class="partner-badge badge-zz">ZZ</div>
+            <div class="partner-info">
+              <h3>Schutz, Arezzo &amp; Anacapri</h3>
+              <p>Bolsas e calçados</p>
+            </div>
+          </a>
 
+          <div class="partner-card tall">
+            <a href="https://tidd.ly/4BQmfh4" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <div class="partner-badge badge-on">ON</div>
+              <div class="partner-info">
+                <h3>On Running</h3>
+                <p>Fitness &amp; Esporte · Lauri Esporte</p>
+              </div>
+            </a>
+            <button type="button" class="mini-coupon" onclick="copiarCupom('DESCOBERTAS10')">
+              Cupom: DESCOBERTAS10
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RADAR DE CUPONS E DESCONTOS -->
+      <h2 class="radar-title">Radar de Cupons e Descontos</h2>
+
+      <div class="tags-row">
+        <span class="tag-pill">CUPONS DE DESCONTO</span>
+        <span class="tag-pill">OFERTAS DO DIA</span>
+        <span class="tag-pill">OFERTAS RELÂMPAGO</span>
+      </div>
+
+      <section class="links-grid">
+        <div class="store-btn disabled">Amazon · Em breve</div>
+        <a class="store-btn" href="https://meli.la/2uS8xHx" target="_blank" rel="noopener noreferrer">Mercado Livre</a>
+        <a class="store-btn" href="https://onelink.shein.com/65/6cbwk2tacnif" target="_blank" rel="noopener noreferrer">SHEIN</a>
+        <a class="store-btn" href="https://collshp.com/gabriellabegigi318?view=storefront" target="_blank" rel="noopener noreferrer">Shopee</a>
+      </section>
+
+      <div class="whatsapp-btn">Entrar no grupo de WhatsApp · Em breve</div>
+      <div class="disclaimer">PUBLICIDADE · LINKS DE AFILIADA</div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <a class="insta-box" href="https://www.instagram.com/exclusiveselectionbygabi/" target="_blank" rel="noopener noreferrer">
+        <svg class="insta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Siga no Instagram</span>
+        <strong>@exclusiveselectionbygabi</strong>
+      </a>
+
+      <a class="qr-box" href="https://exclusiveselectionbygabi.my.canva.site/" target="_blank" rel="noopener noreferrer">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&amp;data=https%3A%2F%2Fexclusiveselectionbygabi.my.canva.site%2F" alt="QR Code Vitrine Oficial" />
+        <span>Compartilhe<br />a vitrine</span>
+      </a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Cupom copiado!</div>
+
+  <script>
+    function copiarCupom(codigo) {
+      navigator.clipboard.writeText(codigo).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Cupom copiado: ' + codigo;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
 </body>
 </html>
