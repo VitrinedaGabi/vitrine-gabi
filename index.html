@@ -1,551 +1,104 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPEhtml lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exclusive Selection By Gabi | Cupons e Descontos</title>
-  <meta name="description" content="Curadoria exclusiva de cupons, descontos e ofertas de grandes marcas: Schutz, Arezzo, Anacapri, Wine, Toymania, On Running, Reserva, Mercado Livre, SHEIN e Shopee.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #f5efe6;
-      --bg-warm: #ede2d2;
-      --card-bg: rgba(255, 252, 247, 0.88);
-      --chocolate: #4a2e1b;
-      --chocolate-dark: #331f12;
-      --gold: #b88b4a;
-      --gold-soft: #d4b078;
-      --text-main: #2d2016;
-      --text-muted: #6e5847;
-      --border-soft: rgba(184, 139, 74, 0.35);
-      --shadow-card: 0 8px 24px rgba(74, 46, 27, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Selection by Gabi</title>
+    <style>
+        :root {
+            --bg-color: #F8F5F0;
+            --text-color: #3A2E2B;
+            --accent-color: #C5A059;
+            --card-bg: #FFFFFF;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Helvetica, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.75) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(212, 176, 120, 0.28) 0%, transparent 50%),
-        linear-gradient(160deg, var(--bg-base) 0%, var(--bg-warm) 52%, #e8dac5 100%);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-      padding: 28px 16px 48px;
-    }
-
-    /* Sombreado suave de folhas de coqueiro */
-    .palm-shadow {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.14;
-      filter: blur(2.5px);
-    }
-    .palm-top-right {
-      top: -40px;
-      right: -50px;
-      width: 340px;
-      transform: rotate(-12deg);
-    }
-    .palm-bottom-left {
-      bottom: -40px;
-      left: -60px;
-      width: 320px;
-      transform: rotate(165deg);
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* Cabeçalho */
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .brand-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.05rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      color: var(--chocolate);
-      line-height: 1.08;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.55rem;
-      color: var(--gold);
-      margin-top: 2px;
-      margin-bottom: 8px;
-    }
-
-    .tagline {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-    }
-
-    /* Card Destaque ZZ Mall */
-    .hero-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 20px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
-    }
-
-    .hero-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--chocolate-dark);
-      margin-bottom: 4px;
-    }
-
-    .hero-brands {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .hero-offer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(135deg, #fbf6ee 0%, #f1e4d1 100%);
-      border: 1px solid rgba(184, 139, 74, 0.4);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .hero-sale {
-      text-align: left;
-      font-size: 0.82rem;
-      color: var(--chocolate);
-    }
-
-    .hero-sale strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      display: block;
-      color: #6b2e1d;
-      line-height: 1;
-    }
-
-    .coupon-box {
-      background: #ffffff;
-      border: 1px dashed var(--gold);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .coupon-box:active {
-      transform: scale(0.97);
-    }
-    .coupon-box span {
-      display: block;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-    }
-    .coupon-box strong {
-      font-size: 0.82rem;
-      color: var(--chocolate-dark);
-      letter-spacing: 0.6px;
-    }
-
-    .btn-primary {
-      display: block;
-      width: 100%;
-      background: linear-gradient(135deg, var(--chocolate) 0%, #633e26 100%);
-      color: #fffaf3;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 13px 16px;
-      border-radius: 12px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 6px 16px rgba(74, 46, 27, 0.2);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-    }
-
-    /* Grade de Marcas */
-    .brands-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .brand-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 12px;
-      text-decoration: none;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .brand-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-    .brand-card.full {
-      grid-column: span 2;
-      flex-direction: row;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--chocolate-dark);
-      line-height: 1.15;
-    }
-
-    .brand-desc {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .mini-coupon {
-      margin-top: 8px;
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 600;
-      color: var(--chocolate);
-      background: #f3e8d8;
-      border: 1px solid rgba(184, 139, 74, 0.35);
-      border-radius: 6px;
-      padding: 3px 7px;
-      width: fit-content;
-    }
-
-    /* Seção Radar de Cupons */
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      text-align: center;
-      color: var(--chocolate-dark);
-      margin-bottom: 12px;
-    }
-
-    .pill-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pill {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #fffaf3;
-      background: linear-gradient(135deg, #c69a5c 0%, #a97b3c 100%);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    /* Lojas Gerais */
-    .stores-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .store-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 13px 10px;
-      text-align: center;
-      text-decoration: none;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--chocolate-dark);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .store-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-    .store-btn.disabled {
-      opacity: 0.72;
-      pointer-events: none;
-      font-size: 1.02rem;
-    }
-
-    /* Botão WhatsApp */
-    .whatsapp-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--chocolate);
-      color: #fffaf3;
-      text-decoration: none;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      opacity: 0.92;
-    }
-
-    .disclaimer {
-      text-align: center;
-      font-size: 0.65rem;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    /* Rodapé */
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .ig-link {
-      text-decoration: none;
-      color: var(--chocolate-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .ig-link span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .qr-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      text-align: right;
-    }
-    .qr-wrap img {
-      width: 54px;
-      height: 54px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--chocolate-dark);
-      color: #fffaf3;
-      font-size: 0.78rem;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 10;
-    }
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Folhas de coqueiro sombreadas em SVG (leves e elegantes) -->
-  <svg class="palm-shadow palm-top-right" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M290 10C210 65 135 125 65 215" stroke="#5a3d27" stroke-width="6" stroke-linecap="round"/>
-    <path d="M245 45C195 30 140 35 90 65" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M225 60C165 55 110 70 65 105" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M200 80C140 85 90 110 50 150" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M175 105C120 120 80 150 45 190" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M245 45C255 95 250 145 225 195" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M215 70C220 120 205 170 175 215" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M180 95C180 145 160 190 130 230" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-  </svg>
-
-  <svg class="palm-shadow palm-bottom-left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M290 10C210 65 135 125 65 215" stroke="#5a3d27" stroke-width="6" stroke-linecap="round"/>
-    <path d="M245 45C195 30 140 35 90 65" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M225 60C165 55 110 70 65 105" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M200 80C140 85 90 110 50 150" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M175 105C120 120 80 150 45 190" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M245 45C255 95 250 145 225 195" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M215 70C220 120 205 170 175 215" stroke="#5a3d27" stroke-width="5" stroke-linecap="round"/>
-  </svg>
-
-  <div class="container">
-    <header>
-      <div class="brand-title">Exclusive Selection</div>
-      <div class="brand-sub">By Gabi</div>
-      <p class="tagline">Cupons, descontos e ofertas de grandes marcas</p>
+            text-align: center;
+            padding: 40px 20px;
+        }
+        h1 {
+            
+            font-size: 1.8rem;
+            color: #4A3B36;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: var(--accent-color);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .card-container {
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #3A2E2B;
+        }
+        .coupon-box {
+            background-color: #F4ECE1;
+            border: 1px dashed var(--accent-color);
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4A3B36;
+            border-radius: 6px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #FFF;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head><body>
+    <header class="header">
+        <h1>EXCLUSIVE SELECTION</h1>
+        <div class="subtitle">BY GABI</div>
     </header>
 
-    <!-- Destaque ZZ Mall -->
-    <section class="hero-card">
-      <h2>Schutz, Arezzo &amp; Anacapri</h2>
-      <p class="hero-brands">
-        Alexandre Birman · Vans · Vicenza · Brizza<br>
-        Hering Kids · Hering Sports · Hering Intimates
-      </p>
-
-      <div class="hero-offer">
-        <div class="hero-sale">
-          <strong>SALE + 15%</strong>
-          em compras a partir de R$ 200,00
+    <div class="card-container">
+        <!-- ZZ Mall Card -->
+        <div class="card">
+            <h2>ZZ Mall</h2>
+            <p>Cupom de desconto exclusivo</p>
+            <div class="coupon-box">ZZCUPOM43281</div>
+            <a href="https://www.zzmall.com.br" class="btn" target="_blank">Acessar ZZ Mall</a>
         </div>
-        <div class="coupon-box" onclick="copyCoupon('ZZCUPOM43281')">
-          <span>Clique p/ copiar cupom</span>
-          <strong>ZZCUPOM43281</strong>
+
+        <!-- Reserva Card -->
+        <div class="card">
+            <h2>Reserva</h2>
+            <p>Seleção especial</p>
+            <a href="https://www.usereserva.com.br" class="btn" target="_blank">Conferir Reserva</a>
         </div>
-      </div>
-
-      <a class="btn-primary" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&utm_source=flipnet&utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener">
-        Garantir desconto na ZZ Mall
-      </a>
-    </section>
-
-    <!-- Grade de Marcas -->
-    <section class="brands-grid">
-      <a class="brand-card" href="https://www.wine.com.br/?utm_campaign=RADARDEDESCOBERTAS&utm_medium=influencer&utm_source=flipnet" target="_blank" rel="noopener">
-        <div>
-          <div class="brand-name">Wine</div>
-          <div class="brand-desc">Ofertas de vinhos</div>
-        </div>
-      </a>
-
-      <a class="brand-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&utm_source=flipnet&utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener">
-        <div>
-          <div class="brand-name">Schutz, Arezzo &amp; Anacapri</div>
-          <div class="brand-desc">Bolsas e calçados</div>
-        </div>
-        <span class="mini-coupon">Cupom: ZZCUPOM43281</span>
-      </a>
-
-      <a class="brand-card" href="https://www.toymania.com.br/?utm_souce=flipnet&parceiro=RADARDEDESCOBERTAS" target="_blank" rel="noopener">
-        <div>
-          <div class="brand-name">Toymania</div>
-          <div class="brand-desc">Brinquedos infantis</div>
-        </div>
-        <span class="mini-coupon">FLP-RADARDEDESCOBERTAS</span>
-      </a>
-
-      <a class="brand-card" href="https://tidd.ly/4AL8uPZ" target="_blank" rel="noopener">
-        <div>
-          <div class="brand-name">Reserva</div>
-          <div class="brand-desc">Moda masculina</div>
-        </div>
-      </a>
-
-      <a class="brand-card full" href="https://tidd.ly/4BQmfh4" target="_blank" rel="noopener">
-        <div>
-          <div class="brand-name">On Running · Lauri Esporte</div>
-          <div class="brand-desc">Fitness &amp; Esporte</div>
-        </div>
-        <span class="mini-coupon">Cupom: DESCOBERTAS10</span>
-      </a>
-    </section>
-
-    <!-- Radar de Cupons -->
-    <h2 class="section-title">Radar de Cupons e Descontos</h2>
-
-    <div class="pill-row">
-      <span class="pill">Cupons de Desconto</span>
-      <span class="pill">Ofertas do Dia</span>
-      <span class="pill">Ofertas Relâmpago</span>
     </div>
 
-    <section class="stores-grid">
-      <div class="store-btn disabled">Amazon · Em breve</div>
-      <a class="store-btn" href="https://meli.la/2uS8xHx" target="_blank" rel="noopener">Mercado Livre</a>
-      <a class="store-btn" href="https://onelink.shein.com/65/6cbwk2tacnif" target="_blank" rel="noopener">SHEIN</a>
-      <a class="store-btn" href="https://collshp.com/gabriellabegigi318?view=storefront" target="_blank" rel="noopener">Shopee</a>
-    </section>
-
-    <div class="whatsapp-btn">Entrar no grupo de WhatsApp · Em breve</div>
-
-    <div class="disclaimer">Publicidade · Links de afiliada</div>
-
-    <!-- Rodapé -->
-    <footer>
-      <a class="ig-link" href="https://www.instagram.com/exclusiveselectionbygabi/" target="_blank" rel="noopener">
-        @exclusiveselectionbygabi
-        <span>Siga no Instagram</span>
-      </a>
-
-      <a class="qr-wrap" href="https://exclusiveselectionbygabi.my.canva.site/" target="_blank" rel="noopener">
-        <span>Compartilhe<br>a vitrine</span>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://exclusiveselectionbygabi.my.canva.site/" alt="QR Code da vitrine">
-      </a>
-    </footer>
-  </div>
-
-  <div class="toast" id="toast">Cupom copiado!</div>
-
-  <script>
-    function copyCoupon(code) {
-      navigator.clipboard.writeText(code).then(() => {
-        const toast = document.getElementById('toast');
-        toast.textContent = 'Cupom ' + code + ' copiado!';
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      });
-    }
-  </script>
 </body>
 </html>
