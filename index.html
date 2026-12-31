@@ -3,7 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exclusive Selection — By Gabi</title>
+  <title>Exclusive Selection By Gabi | Cupons e Descontos</title>
+  <meta name="description" content="Cupons e ofertas de grandes marcas na Vitrine da Gabi: Arezzo, Schutz, Anacapri, On Running, Toymania, Reserva e outras lojas parceiras. Links de afiliada." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vitrinedagabi.github.io/vitrine-gabi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Exclusive Selection By Gabi" />
+  <meta property="og:title" content="Exclusive Selection By Gabi | Cupons e Descontos" />
+  <meta property="og:description" content="Cupons e ofertas de grandes marcas na Vitrine da Gabi: Arezzo, Schutz, Anacapri, On Running, Toymania, Reserva e outras lojas parceiras. Links de afiliada." />
+  <meta property="og:url" content="https://vitrinedagabi.github.io/vitrine-gabi/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vitrinedagabi.github.io/vitrine-gabi/#website",
+        "url": "https://vitrinedagabi.github.io/vitrine-gabi/",
+        "name": "Exclusive Selection By Gabi",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://vitrinedagabi.github.io/vitrine-gabi/#webpage",
+        "url": "https://vitrinedagabi.github.io/vitrine-gabi/",
+        "name": "Exclusive Selection By Gabi | Cupons e Descontos",
+        "description": "Cupons e ofertas de grandes marcas na Vitrine da Gabi: Arezzo, Schutz, Anacapri, On Running, Toymania, Reserva e outras lojas parceiras. Links de afiliada.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@id": "https://vitrinedagabi.github.io/vitrine-gabi/#website"
+        },
+        "mainEntity": {
+          "@id": "https://vitrinedagabi.github.io/vitrine-gabi/#lojas"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://vitrinedagabi.github.io/vitrine-gabi/#lojas",
+        "name": "Lojas e marcas da vitrine",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Wine"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Toymania"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Reserva"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Schutz, Arezzo e Anacapri (ZZ Mall)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "On Running (Lauri Esporte)"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Mercado Livre"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "SHEIN"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Shopee"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -60,6 +144,18 @@
       background:
         linear-gradient(180deg, rgba(247, 232, 210, 0.96) 0%, rgba(241, 218, 187, 0.92) 60%, rgba(235, 206, 169, 0.95) 100%);
       border-bottom: 1px solid rgba(74, 46, 25, 0.12);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .hero-title {
@@ -460,8 +556,8 @@
   <div class="page-wrapper">
     <!-- CABEÇALHO -->
     <header class="hero">
-      <div class="hero-title">EXCLUSIVE SELECTION</div>
-      <div class="hero-by">By Gabi</div>
+      <h1 class="hero-title">EXCLUSIVE SELECTION<span class="visually-hidden"> By Gabi</span></h1>
+      <div class="hero-by" aria-hidden="true">By Gabi</div>
       <div class="hero-tagline">Cupons, descontos e ofertas de grandes marcas</div>
       <div class="hero-brands-main">Schutz, Arezzo &amp; Anacapri</div>
       <div class="hero-brands-sub">
@@ -476,7 +572,7 @@
         <span class="copy-pill">COPIAR</span>
       </button>
 
-      <a class="hero-box-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer">
+      <a class="hero-box-card" aria-label="Acessar ZZ Mall com o Radar de Cupons e Descontos" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="sponsored noopener noreferrer">
         <div class="hero-box-inner">
           <strong>RADAR</strong>
           <span>de Cupons e Descontos</span>
@@ -488,10 +584,11 @@
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="content">
+      <h2 class="visually-hidden">Lojas parceiras e cupons de desconto</h2>
       <section class="partners-grid">
         <!-- Coluna Esquerda -->
         <div class="partner-col">
-          <a class="partner-card" href="https://www.wine.com.br/?utm_campaign=RADARDEDESCOBERTAS&amp;utm_medium=influencer&amp;utm_source=flipnet" target="_blank" rel="noopener noreferrer">
+          <a class="partner-card" href="https://www.wine.com.br/?utm_campaign=RADARDEDESCOBERTAS&amp;utm_medium=influencer&amp;utm_source=flipnet" target="_blank" rel="sponsored noopener noreferrer">
             <div class="partner-badge badge-wine">Wine</div>
             <div class="partner-info">
               <h3>Wine</h3>
@@ -500,7 +597,7 @@
           </a>
 
           <div class="partner-card" style="flex-direction: column; align-items: stretch; gap: 6px;">
-            <a href="https://www.toymania.com.br/?utm_souce=flipnet&amp;parceiro=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
+            <a href="https://www.toymania.com.br/?utm_souce=flipnet&amp;parceiro=RADARDEDESCOBERTAS" target="_blank" rel="sponsored noopener noreferrer" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
               <div class="partner-badge badge-toy">Toy</div>
               <div class="partner-info">
                 <h3>Toymania</h3>
@@ -512,7 +609,7 @@
             </button>
           </div>
 
-          <a class="partner-card" href="https://tidd.ly/4AL8uPZ" target="_blank" rel="noopener noreferrer">
+          <a class="partner-card" href="https://tidd.ly/4AL8uPZ" target="_blank" rel="sponsored noopener noreferrer">
             <div class="partner-badge badge-reserva">R</div>
             <div class="partner-info">
               <h3>Reserva</h3>
@@ -523,7 +620,7 @@
 
         <!-- Coluna Direita -->
         <div class="partner-col">
-          <a class="partner-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="noopener noreferrer">
+          <a class="partner-card" href="https://zzmall.com.br/?influ=RADARDEDESCOBERTAS&amp;utm_source=flipnet&amp;utm_content=RADARDEDESCOBERTAS" target="_blank" rel="sponsored noopener noreferrer">
             <div class="partner-badge badge-zz">ZZ</div>
             <div class="partner-info">
               <h3>Schutz, Arezzo &amp; Anacapri</h3>
@@ -532,7 +629,7 @@
           </a>
 
           <div class="partner-card tall">
-            <a href="https://tidd.ly/4BQmfh4" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <a href="https://tidd.ly/4BQmfh4" target="_blank" rel="sponsored noopener noreferrer" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px;">
               <div class="partner-badge badge-on">ON</div>
               <div class="partner-info">
                 <h3>On Running</h3>
@@ -557,9 +654,9 @@
 
       <section class="links-grid">
         <div class="store-btn disabled">Amazon · Em breve</div>
-        <a class="store-btn" href="https://meli.la/2uS8xHx" target="_blank" rel="noopener noreferrer">Mercado Livre</a>
-        <a class="store-btn" href="https://onelink.shein.com/65/6cbwk2tacnif" target="_blank" rel="noopener noreferrer">SHEIN</a>
-        <a class="store-btn" href="https://collshp.com/gabriellabegigi318?view=storefront" target="_blank" rel="noopener noreferrer">Shopee</a>
+        <a class="store-btn" href="https://meli.la/2uS8xHx" target="_blank" rel="sponsored noopener noreferrer">Mercado Livre</a>
+        <a class="store-btn" href="https://onelink.shein.com/65/6cbwk2tacnif" target="_blank" rel="sponsored noopener noreferrer">SHEIN</a>
+        <a class="store-btn" href="https://collshp.com/gabriellabegigi318?view=storefront" target="_blank" rel="sponsored noopener noreferrer">Shopee</a>
       </section>
 
       <div class="whatsapp-btn">Entrar no grupo de WhatsApp · Em breve</div>
